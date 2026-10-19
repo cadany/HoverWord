@@ -244,7 +244,10 @@ final class LearningStatsTests: XCTestCase {
         // 续背应从锚点的下一 Section（队列索引 1）开始并清除锚点
         writeAnchor(wordbookId: "stats-wb-a", sectionIndex: 0)
 
+        // 续背消费锚点（清除动作）应广播 continuationAnchorDidChange
+        let expectation = expectation(forNotification: .continuationAnchorDidChange, object: nil)
         engine.start()
+        wait(for: [expectation], timeout: 1)
 
         XCTAssertEqual(engine.currentSectionPosition().total, 3, "合流队列应含 3 个 Section（A 2 + B 1）")
         XCTAssertEqual(

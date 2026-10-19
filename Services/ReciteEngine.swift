@@ -1119,6 +1119,7 @@ class ReciteEngine {
             SectionIdentity(wordbookId: section.wordbookId, sectionIndex: section.sectionIndex),
             forKey: continuationAnchorKey
         )
+        NotificationCenter.default.post(name: .continuationAnchorDidChange, object: nil)
     }
 
     /// 续背锚点恢复：从锚点的下一 Section（环形）开始新的一轮
@@ -1136,11 +1137,13 @@ class ReciteEngine {
                   $0.wordbookId == anchor.wordbookId && $0.sectionIndex == anchor.sectionIndex
               }) else {
             UserDefaults.standard.removeObject(forKey: continuationAnchorKey)
+            NotificationCenter.default.post(name: .continuationAnchorDidChange, object: nil)
             return false
         }
 
         // 下一 Section 环形绕回；锚点清除（新轮进度由正常保存路径接管）
         UserDefaults.standard.removeObject(forKey: continuationAnchorKey)
+        NotificationCenter.default.post(name: .continuationAnchorDidChange, object: nil)
         currentSectionQueueIndex = (anchorIndex + 1) % sectionQueue.count
         prepareCurrentSection()
         state = .playing
