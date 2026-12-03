@@ -36,3 +36,7 @@ macOS 原生悬浮单词闪记应用。Swift 5.9+ / AppKit+SwiftUI / Core Data /
 - 遵循 Swift API Design Guidelines；4 空格缩进禁 Tab；单文件原则上不超过 500 行；公共接口加文档注释
 - L10n 词条 displayName 必须是计算属性（存储属性会冻结语言缓存）
 - UI 术语以 openspec/specs/terminology.md 为准（"Section" 不翻译）
+
+## 代码版本管理
+
+- 不在main分支上修改版本号，不在main分支上进行开发

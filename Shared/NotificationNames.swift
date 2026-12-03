@@ -41,6 +41,15 @@ extension Notification.Name {
     /// 仅广播数据变更，不携带引擎重启副作用（引擎调度不受该通知影响）。
     static let reviewStateDidChange = Notification.Name("reviewStateDidChange")
 
+    /// 续背锚点已变更（写入或清除后发送）
+    ///
+    /// 监听方：StatsView（学习统计锚点行实时刷新）
+    /// 触发方：ReciteEngine.saveContinuationAnchor()（一整轮背完写入）、
+    /// resumeFromContinuationAnchor()（续背消费后清除 / 失效锚点清除）。
+    /// 属低频事件；词本删除/停用导致的锚点判定失效不在此列，
+    /// 由既有的词本通知（wordbookEnablementDidChange 等）覆盖。
+    static let continuationAnchorDidChange = Notification.Name("continuationAnchorDidChange")
+
     // MARK: - 单词本相关
 
     /// 单词本启用状态已变更

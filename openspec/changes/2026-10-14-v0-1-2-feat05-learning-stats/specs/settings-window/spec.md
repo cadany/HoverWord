@@ -66,12 +66,15 @@
 #### Scenario: 背记进度卡
 
 - **WHEN** 走马灯模式下学习统计 Tab 渲染背记进度卡
-- **THEN** SHALL 显示合流 Section 队列的进度条与「已完成 N / 共 M 个 Section」（N/M 为跨词本连续计数），副标题显示「已启用 K 个词本 · 合流 M 个 Section」；引擎处于有效走马灯位置时 SHALL 另显示「正在背：Section N+1 · 第 X / Y 词」明细行（实时位置）；存在有效续背锚点时 SHALL 显示「上次背完：〈词本名〉 · Section N」，单选词本时词本名 SHALL 同样显示
+- **THEN** SHALL 显示合流 Section 队列的进度条与「已完成 N / 共 M 个 Section」（N/M 为跨词本连续计数），副标题显示「已启用 K 个词本 · 共 M 个 Section」；引擎处于有效走马灯位置时 SHALL 另显示「正在背：Section N+1 · 第 X / Y 词」明细行（实时位置）；存在有效续背锚点时 SHALL 显示「上次背完：〈词本名〉 · Section N」，单选词本时词本名 SHALL 同样显示
 
 #### Scenario: 背记进度实时刷新
 
 - **WHEN** 走马灯模式下引擎推进单词或切换 Section（含引擎重启、进度归零、一整轮完成绕回）
 - **THEN** 学习统计 Tab（若正在显示）SHALL 实时反映最新位置（词级轮询快照，无需手动重进 Tab），SHALL NOT 因统计浏览向引擎广播高频通知
+
+- **WHEN** 引擎写入或清除续背锚点（一整轮背完、续背消费、失效清除）
+- **THEN** 学习统计 Tab（若正在显示）的锚点行 SHALL 实时刷新（锚点写入 / 清除属低频事件，经 continuationAnchorDidChange 通知驱动）
 
 #### Scenario: 续背锚点状态
 

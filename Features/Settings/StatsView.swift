@@ -8,8 +8,9 @@ import SwiftUI
 ///
 /// 只读约束：仅消费 ReviewState 聚合、引擎进度读数与锚点状态判定，
 /// SHALL NOT 写 ReviewState / 背记进度 / 续背锚点（见 D4/D7）。
-/// 刷新时机：onAppear + reviewStateDidChange / appSettingsDidChange /
-/// 词本启停 / 词本内容 / 收藏变更（页面常驻层级，切换 Tab 不重建，靠通知保活数据）；
+/// 刷新时机：onAppear + reviewStateDidChange / continuationAnchorDidChange /
+/// appSettingsDidChange / 词本启停 / 词本内容 / 收藏变更（页面常驻层级，
+/// 切换 Tab 不重建，靠通知保活数据）；
 /// 走马灯实时位置另由 TimelineView 每秒轮询引擎快照（推进属高频事件，不广播通知）。
 struct StatsView: View {
 
@@ -54,6 +55,7 @@ struct StatsView: View {
         .scrollContentBackground(.hidden)
         .onAppear { refresh() }
         .onReceive(NotificationCenter.default.publisher(for: .reviewStateDidChange)) { _ in refresh() }
+        .onReceive(NotificationCenter.default.publisher(for: .continuationAnchorDidChange)) { _ in refresh() }
         .onReceive(NotificationCenter.default.publisher(for: .appSettingsDidChange)) { _ in refresh() }
         .onReceive(NotificationCenter.default.publisher(for: .wordbookEnablementDidChange)) { _ in refresh() }
         .onReceive(NotificationCenter.default.publisher(for: .wordbookContentDidChange)) { _ in refresh() }
